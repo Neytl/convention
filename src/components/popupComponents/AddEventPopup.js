@@ -136,7 +136,7 @@ export default function AddEventPopup({ postNewData }) {
           </span>
         </div>
         {/* Team Size */}
-        <div id="minTeamSizeContainer">
+        <div id="minTeamSizeContainer" className="hidden">
           <div className="popupInputLabel">
             <label htmlFor="eventMinTeamSize">Tamaño de Equipo Mínimo:</label>
           </div>
@@ -151,7 +151,7 @@ export default function AddEventPopup({ postNewData }) {
             data-tab="A3"
           />
         </div>
-        <div id="maxTeamSizeContainer">
+        <div id="maxTeamSizeContainer" className="hidden">
           <div className="popupInputLabel">
             <label htmlFor="eventMaxTeamSize">Tamaño de Equipo Máximo:</label>
           </div>

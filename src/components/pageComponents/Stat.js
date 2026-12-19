@@ -1,7 +1,7 @@
 import SimpleImage from "convention/components/generalComponents/SimpleImage";
 
-export default function Stat({ imageSrc, title, value }) {
-  if (value == 0) return;
+export default function Stat({ imageSrc, title, value, includeZeroValues }) {
+  if (value == 0 && !includeZeroValues) return;
 
   return (
     <div className="stat">

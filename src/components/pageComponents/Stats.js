@@ -14,6 +14,7 @@ export default function Stats({ statsData }) {
           imageSrc={lookupIcon(stat.title)}
           title={lookupTitle(stat.title)}
           value={stat.value}
+          includeZeroValues={includeZeroValues(stat.title)}
         />
       ))}
     </div>
@@ -29,6 +30,8 @@ function lookupIcon(statType) {
     case "Participants":
       return "/images/account.png";
     case "Events":
+    case "Events with rankings":
+    case "Events without rankings":
       return "/images/event.png";
     default:
       return "/images/???.png";
@@ -45,7 +48,21 @@ function lookupTitle(statType) {
       return "Participaciones";
     case "Events":
       return "Eventos";
+    case "Events with rankings":
+      return "Eventos con resultados";
+    case "Events without rankings":
+      return "Eventos sin resultados";
     default:
       return "???";
+  }
+}
+
+function includeZeroValues(statType) {
+  switch (statType) {
+    case "Events with rankings":
+    case "Events without rankings":
+      return true;
+    default:
+      return false;
   }
 }

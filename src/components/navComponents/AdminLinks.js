@@ -22,6 +22,12 @@ export default function AdminLinks({ schoolData, loggedInUser, pathname }) {
           iconSrc={"/images/event.png"}
           currentPage={pathname == "/adminEventos"}
         />
+        <NavLink
+          name={"Resultados"}
+          href={"/adminResultados"}
+          iconSrc={"/images/rankings.png"}
+          currentPage={pathname == "/adminResultados"}
+        />
       </div>
       {!schoolName ? null : (
         <div

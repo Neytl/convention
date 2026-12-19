@@ -474,6 +474,16 @@ export default function Content({
           if (notAuthorized(data)) return;
           setViewData(data);
         });
+    } else if (pathname == "/adminResultados") {
+      fetch(
+        globalVariables.apiURL + "/MiniConvention/adminResultadosPage",
+        getLoggedInUserHeaders(),
+      )
+        .then((response) => response.json())
+        .then((data) => {
+          if (notAuthorized(data)) return;
+          setViewData(data);
+        });
     } else if (pathname == "/schoolStudents") {
       if (!canLoggedInUserAccessSchool(queryStringSchoolID)) {
         goHome();

@@ -31,6 +31,18 @@ export default function PagePrintButton({ pathName }) {
           <SimpleImage src={"/images/print.png"} width={20} height={20} />
         </div>
       );
+    case "/adminResultados":
+      return (
+        <div
+          id="pagePrintButton"
+          className="pageButton"
+          onClick={() => {
+            window.open("imprimirResultados", "_blank");
+          }}
+        >
+          <SimpleImage src={"/images/print.png"} width={20} height={20} />
+        </div>
+      );
     case "/schoolStudents":
       return (
         <div
