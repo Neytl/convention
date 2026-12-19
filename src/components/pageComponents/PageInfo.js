@@ -1,24 +1,12 @@
 import "convention/app/css/globals.css";
-
-// Registration Close Date
-const registrationCloseYear = 2026;
-const registrationCloseMonth = 2;
-const registrationCloseDay = 19;
-
-const maximumEvents = 7;
-
-// Do no touch
-const oneDay = 24 * 60 * 60 * 1000;
-const registrationCloseDate = new Date(
-  registrationCloseYear,
-  registrationCloseMonth - 1,
-  registrationCloseDay,
-);
+import { globalVariables } from "convention/app/globalVariables";
 
 export default function PageInfo({ pathname, pageData }) {
   // Create a message for amount of time left
   let message = "La inscripción cierra en ";
-  const exactDaysLeft = (registrationCloseDate - Date.now()) / oneDay;
+  const oneDay = 24 * 60 * 60 * 1000;
+  const exactDaysLeft =
+    (globalVariables.registrationCloseDate - Date.now()) / oneDay;
   const roundedDaysLeft = Math.round(exactDaysLeft);
 
   if (exactDaysLeft < 0) {
@@ -73,12 +61,12 @@ function getPageInfo(pathname, pageData) {
     case "/schoolEvents":
       return (
         "En esta página, puede registrar un alumno a un evento. Para ver la lista de eventos, haga clic en el botón 'Editar Eventos'. Cada alumno solo puede registrarse en un máximo de " +
-        maximumEvents +
+        globalVariables.maximumEvents +
         " eventos."
       );
     // return (
     //     "On this page, you can register a student to an event. To register a student for an event, hit the 'Edit Events' button. Each student can only be registered to a maximum of " +
-    //     maximumEvents +
+    //     globalVariables.maximumEvents +
     //     " total events."
     //   );
     default:

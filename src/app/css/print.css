@@ -11,6 +11,10 @@
     page-break-before: always;
   }
 
+  .printEventsColumns .printTableContainer:not(:first-child) {
+    page-break-before: always;
+  }
+
   .tableEntryHeader,
   .tableEntry,
   .eventTeamEntry,
@@ -196,9 +200,9 @@
 }
 
 .printEventsColumns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2em;
+  /* display: grid; */
+  /* grid-template-columns: 1fr 1fr; */
+  /* gap: 2em; */
 }
 .printEventsColumns > div {
   display: flex;

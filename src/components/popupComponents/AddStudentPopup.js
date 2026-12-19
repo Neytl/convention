@@ -1,4 +1,5 @@
 import { onPopupInput } from "./Popup";
+import { globalVariables } from "convention/app/globalVariables";
 
 export default function AddStudentPopup({ postNewData }) {
   const addNewStudent = () => {
@@ -121,23 +122,33 @@ export const validateBirthdate = (birthdateString) => {
   if (!(date instanceof Date && !isNaN(date))) return false;
 
   // Validate the student's age
+  const cutoffBeforeYear =
+    globalVariables.birthdayCutoffYear - globalVariables.maximumAge - 1;
+
   if (
-    year < 2013 ||
-    (year == 2013 && month < 5) ||
-    (year == 2013 && month == 5 && day <= 8)
+    year < cutoffBeforeYear ||
+    (year == cutoffBeforeYear && month < globalVariables.birthdayCutoffMonth) ||
+    (year == cutoffBeforeYear &&
+      month == globalVariables.birthdayCutoffMonth &&
+      day <= globalVariables.birthdayCutoffDay)
   ) {
-    // Must be less than 13 on May 8th, 2026
+    // Must be less than [Max Age] on [Birthday Cutoff Date]
     alert("Alumno ha pasado el rango de edad.");
     // alert("Student is too old to participate.");
     return false;
   }
 
+  const cutoffAfterYear =
+    globalVariables.birthdayCutoffYear - globalVariables.minimumAge;
+
   if (
-    year > 2020 ||
-    (year == 2020 && month > 5) ||
-    (year == 2020 && month == 5 && day > 8)
+    year > cutoffAfterYear ||
+    (year == cutoffAfterYear && month > globalVariables.birthdayCutoffMonth) ||
+    (year == cutoffAfterYear &&
+      month == globalVariables.birthdayCutoffMonth &&
+      day > globalVariables.birthdayCutoffDay)
   ) {
-    // Must be 6 by May 8th, 2026
+    // Must be less than [Min Age] on [Birthday Cutoff Date]
     alert("Alumno está por debajo del rango de edad.");
     // alert("Student is too young to participate.");
     return false;

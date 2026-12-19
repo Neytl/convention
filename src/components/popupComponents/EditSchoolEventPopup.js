@@ -6,6 +6,7 @@ import {
   getLoggedInUserToken,
   notAuthorized,
 } from "../pageComponents/Content";
+import { globalVariables } from "convention/app/globalVariables";
 
 export default function EditSchoolEventPopup({
   schoolData,
@@ -17,9 +18,10 @@ export default function EditSchoolEventPopup({
     if (!schoolData || students.length > 0) return;
 
     fetch(
-      "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/MiniConvention/students/" +
+      globalVariables.apiURL +
+        "/MiniConvention/students/" +
         schoolData.schoolID,
-      getLoggedInUserHeaders()
+      getLoggedInUserHeaders(),
     )
       .then((response) => response.json())
       .then((data) => {
@@ -27,7 +29,7 @@ export default function EditSchoolEventPopup({
         setStudents(data);
         sessionStorage.setItem(
           "studentIDs",
-          JSON.stringify(data.map((student) => student.studentID))
+          JSON.stringify(data.map((student) => student.studentID)),
         );
       });
   }, [schoolData]);
@@ -44,7 +46,7 @@ export default function EditSchoolEventPopup({
           key={currentAgeGroup}
         >
           {currentAgeGroup}
-        </div>
+        </div>,
       );
     }
 
@@ -59,7 +61,7 @@ export default function EditSchoolEventPopup({
       >
         <TinyImage imageSrc="account.png" />
         <div>{student.fullName}</div>
-      </div>
+      </div>,
     );
   });
 
@@ -108,11 +110,11 @@ export default function EditSchoolEventPopup({
 function addTeam() {
   setUpEditSchoolEventPopupInternal(
     JSON.parse(
-      sessionStorage.getItem(sessionStorage.getItem("currentEventID"))
+      sessionStorage.getItem(sessionStorage.getItem("currentEventID")),
     ),
     JSON.parse(sessionStorage.getItem("currentEvent")),
     null,
-    true
+    true,
   );
 }
 
@@ -120,7 +122,7 @@ const setUpEditSchoolEventPopupInternal = (
   tableData,
   eventData,
   teamToEdit,
-  addingTeam
+  addingTeam,
 ) => {
   let eventID = eventData.eventID;
 
@@ -128,7 +130,7 @@ const setUpEditSchoolEventPopupInternal = (
   Array.from(document.querySelectorAll(".selectableParticipant")).forEach(
     (element) => {
       element.classList.remove("selected");
-    }
+    },
   );
 
   document.getElementById("popupHeader").dataset.eventID = eventID;
@@ -204,7 +206,7 @@ const setUpEditSchoolEventPopupInternal = (
         setUpEditSchoolEventPopupInternal(
           JSON.parse(sessionStorage.getItem(eventID)),
           eventData,
-          i
+          i,
         );
       };
       if (i == teamToEdit) child.classList.add("selected");
@@ -239,7 +241,7 @@ export const setUpEditSchoolEventPopup = (
   tableData,
   eventData,
   teamToEdit,
-  pageTables
+  pageTables,
 ) => {
   setUpEditSchoolEventPopupInternal(tableData, eventData, teamToEdit);
 
@@ -247,10 +249,10 @@ export const setUpEditSchoolEventPopup = (
   Array.from(document.querySelectorAll(".selectableParticipant")).forEach(
     (element) => {
       element.classList.remove("maxed");
-    }
+    },
   );
 
-  if (pageTables.length < MAX_EVENTS) return;
+  if (pageTables.length < globalVariables.maximumEvents) return;
   let studentIDs = JSON.parse(sessionStorage.getItem("studentIDs"));
   let participantCounts = {};
   studentIDs.forEach((studentID) => {
@@ -271,13 +273,11 @@ export const setUpEditSchoolEventPopup = (
   });
 
   studentIDs.forEach((studentID) => {
-    if (participantCounts[studentID] >= MAX_EVENTS) {
+    if (participantCounts[studentID] >= globalVariables.maximumEvents) {
       document.getElementById("participant" + studentID).classList.add("maxed");
     }
   });
 };
-
-const MAX_EVENTS = 7;
 
 function toggleParticipant(studentData) {
   let eventID = document.getElementById("popupHeader").dataset.eventID;
@@ -285,13 +285,13 @@ function toggleParticipant(studentData) {
   if (!currentStudentList) currentStudentList = [];
   let teamNumber = parseInt(sessionStorage.getItem("currentTeam"));
   let participantElement = document.getElementById(
-    "participant" + studentData.studentID
+    "participant" + studentData.studentID,
   );
 
   // Check for maxed out student
   if (participantElement.classList.contains("maxed")) {
     alert(
-      "Este alumno ya está registrado para 7 eventos. No puede registrarse en más eventos."
+      "Este alumno ya está registrado para 7 eventos. No puede registrarse en más eventos.",
     );
     // alert(
     //   "This student is already registered for 7 events. They cannot register for more events."
@@ -310,13 +310,13 @@ function toggleParticipant(studentData) {
       if (
         currentStudentList.some(
           (participantData) =>
-            participantData.studentID == studentData.studentID
+            participantData.studentID == studentData.studentID,
         )
       ) {
         participantElement.classList.remove("selected");
 
         alert(
-          "¡Este alumno ya está en otro equipo! Solo se puede participar en un equipo por evento."
+          "¡Este alumno ya está en otro equipo! Solo se puede participar en un equipo por evento.",
         );
         // alert(
         //   "This student is already in another team! Students can only participate in one team per event."
@@ -327,7 +327,7 @@ function toggleParticipant(studentData) {
 
       // Check for going over the max
       let currentAmount = parseInt(
-        document.getElementById("currentParticipantAmount").innerHTML
+        document.getElementById("currentParticipantAmount").innerHTML,
       );
 
       if (currentAmount + 1 > currentEvent.maxTeamSize) {
@@ -336,7 +336,7 @@ function toggleParticipant(studentData) {
         alert(
           "No se puede seleccionar más de " +
             currentEvent.maxTeamSize +
-            " participantes por equipo. Primero, deseleccione a otro alumno."
+            " participantes por equipo. Primero, deseleccione a otro alumno.",
         );
         // alert(
         //   "Cannot select more than " +
@@ -373,7 +373,7 @@ function toggleParticipant(studentData) {
     const indexToRemove = currentStudentList.findIndex(
       (participant) =>
         participant.studentID == studentData.studentID &&
-        (!teamNumber || participant.teamNumber == teamNumber)
+        (!teamNumber || participant.teamNumber == teamNumber),
     );
 
     currentStudentList.splice(indexToRemove, 1);
@@ -387,7 +387,7 @@ function updateParticipants(schoolID, updateEventParticipants) {
   let eventID = document.getElementById("popupHeader").dataset.eventID;
   let teamName = "";
   let currentStudentList = JSON.parse(
-    sessionStorage.getItem(eventID + teamName)
+    sessionStorage.getItem(eventID + teamName),
   );
 
   let payload = {
@@ -397,7 +397,8 @@ function updateParticipants(schoolID, updateEventParticipants) {
   // Make the requset
   console.log("Fetch update participants", currentStudentList);
   fetch(
-    "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/MiniConvention/participants/" +
+    globalVariables.apiURL +
+      "/MiniConvention/participants/" +
       schoolID +
       "/" +
       eventID,
@@ -408,7 +409,7 @@ function updateParticipants(schoolID, updateEventParticipants) {
         Authorization: getLoggedInUserToken(),
       },
       body: JSON.stringify(payload),
-    }
+    },
   )
     .then((response) => {
       if (!!response.status && response.status == 400) {

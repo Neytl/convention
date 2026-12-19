@@ -1,5 +1,6 @@
 import { Open_Sans } from "next/font/google";
 import "./css/globals.css";
+import { globalVariables } from "convention/app/globalVariables";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -8,7 +9,8 @@ const openSans = Open_Sans({
 
 export const metadata = {
   title: "Mini Convención",
-  description: "Inscripción para el Mini Convención 2026",
+  description:
+    "Inscripción para el Mini Convención " + globalVariables.eventYear,
   icons: {
     icon: "/images/favicon.png",
   },

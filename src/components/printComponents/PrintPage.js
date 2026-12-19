@@ -10,6 +10,7 @@ import {
 import PrintButton from "./PrintButton";
 import { getCurrentPage } from "convention/app/library";
 import { goHome } from "convention/app/library";
+import { globalVariables } from "convention/app/globalVariables";
 
 export default function PrintPage() {
   const [pageData, setPageData] = useState(null);
@@ -25,7 +26,7 @@ export default function PrintPage() {
 
     if (pathName == "/imprimirEscuelas") {
       fetch(
-        "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/MiniConvention/schoolsTables",
+        globalVariables.apiURL + "/MiniConvention/schoolsTables",
         getLoggedInUserHeaders(),
       )
         .then((response) => response.json())
@@ -45,7 +46,8 @@ export default function PrintPage() {
       );
 
       fetch(
-        "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/MiniConvention/schoolTable/" +
+        globalVariables.apiURL +
+          "/MiniConvention/schoolTable/" +
           queryStringSchoolID,
         getLoggedInUserHeaders(),
       )
@@ -68,7 +70,7 @@ export default function PrintPage() {
 
       if (!queryStringSchoolID) {
         fetch(
-          "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/MiniConvention/eventsTables",
+          globalVariables.apiURL + "/MiniConvention/eventsTables/",
           getLoggedInUserHeaders(),
         )
           .then((response) => response.json())
@@ -84,7 +86,8 @@ export default function PrintPage() {
           });
       } else {
         fetch(
-          "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/MiniConvention/schoolEventsTables/" +
+          globalVariables.apiURL +
+            "/MiniConvention/schoolEventsTables/" +
             queryStringSchoolID,
           getLoggedInUserHeaders(),
         )
@@ -106,7 +109,8 @@ export default function PrintPage() {
       );
 
       fetch(
-        "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/MiniConvention/eventTable/" +
+        globalVariables.apiURL +
+          "/MiniConvention/eventTable/" +
           queryStringSchoolID,
         getLoggedInUserHeaders(),
       )
@@ -162,51 +166,15 @@ export default function PrintPage() {
     const buildSectionColumns = (sectionTables) => {
       if (sectionTables.length == 0) return;
 
-      // Get the total height
-      let totalHeight = 0;
-      sectionTables.forEach((sectionTable) => {
-        totalHeight += parseInt(sectionTable.key.split("$")[0]);
-      });
-
-      // totalHeight += 1; // +1 to prioritize elements on the left side
-      let idealSplit = totalHeight / 2;
-      let runningHeight = 0;
       let columnOne = [];
-      let columnTwo = [];
-      let split = false;
 
       sectionTables.forEach((sectionTable) => {
-        // Decide when to split
-        if (!split) {
-          if (runningHeight > idealSplit) {
-            split = true;
-          } else {
-            let currentElementHeight = parseInt(sectionTable.key.split("$")[0]);
-            let currentDistance = idealSplit - runningHeight;
-
-            if (
-              currentDistance < currentElementHeight &&
-              currentDistance <
-                runningHeight + currentElementHeight - idealSplit
-            ) {
-              split = true;
-            } else {
-              runningHeight += currentElementHeight;
-            }
-          }
-        }
-
-        if (split) {
-          columnTwo.push(sectionTable);
-        } else {
-          columnOne.push(sectionTable);
-        }
+        columnOne.push(sectionTable);
       });
 
       return (
         <div key={currentCategory + "headerer"} className="printEventsColumns">
           <div>{columnOne}</div>
-          <div>{columnTwo}</div>
         </div>
       );
     };
@@ -214,26 +182,10 @@ export default function PrintPage() {
     pageData.tables.forEach((tableData) => {
       if (tableData.tableData.length == 0) return;
 
-      // Look for a new section
-      if (tableData.tableCategory != currentCategory) {
-        // Biuld the section columns
-        tables.push(buildSectionColumns(sectionTables, currentCategory));
-
-        // Add the new section header
-        currentCategory = tableData.tableCategory;
-        sectionTables = [];
-        tables.push(
-          <div className="eventCategoryPrint Header" key={currentCategory}>
-            {currentCategory}
-          </div>,
-        );
-      }
-
-      let height = tableData.tableData.length + 2;
       sectionTables.push(
         <EventPrintTable
           tableData={tableData}
-          key={height + "$" + tableData.tableEventID}
+          key={tableData.tableEventID}
           schoolSpecific={schoolSpecific}
         />,
       );

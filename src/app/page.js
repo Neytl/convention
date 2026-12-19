@@ -5,6 +5,7 @@ import "convention/app/css/popup.css";
 import TinyImage from "convention/components/popupComponents/TinyImage";
 import SimpleImage from "convention/components/generalComponents/SimpleImage";
 import { goToPage } from "./library";
+import { globalVariables } from "convention/app/globalVariables";
 
 export default function LoginPage() {
   return (
@@ -23,7 +24,7 @@ export default function LoginPage() {
                 />
                 <span>Mini Convención</span>
               </div>
-              <span id="subtitle">Inscripción 2026</span>
+              <span id="subtitle">Inscripción {globalVariables.eventYear}</span>
             </div>
           </div>
         </div>
@@ -99,17 +100,13 @@ const login = () => {
     return;
   }
 
-  fetch(
-    // "https://localhost:44398/api/Login",
-    "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/Login",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    }
-  ).then((response) => {
+  fetch(globalVariables.apiURL + "/Login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  }).then((response) => {
     if (response.ok) {
       // Success! Valid Login
       response.json().then((userEntity) => {

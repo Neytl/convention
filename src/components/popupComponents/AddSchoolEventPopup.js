@@ -6,6 +6,7 @@ import {
   getLoggedInUserHeaders,
   notAuthorized,
 } from "../pageComponents/Content";
+import { globalVariables } from "convention/app/globalVariables";
 
 export default function AddSchoolEventPopup(pageTables) {
   const [events, setEvents] = useState([]);
@@ -17,8 +18,8 @@ export default function AddSchoolEventPopup(pageTables) {
 
     // Fetch the list of events
     fetch(
-      "https://mini-convention-beedavbxfwa0fdcj.mexicocentral-01.azurewebsites.net/api/MiniConvention/events",
-      getLoggedInUserHeaders()
+      globalVariables.apiURL + "/MiniConvention/events",
+      getLoggedInUserHeaders(),
     )
       .then((response) => response.json())
       .then((data) => {
@@ -36,7 +37,7 @@ export default function AddSchoolEventPopup(pageTables) {
       popupElements.push(
         <div className="eventCategoryPopupHeader" key={currentCategory}>
           {currentCategory}
-        </div>
+        </div>,
       );
     }
 
@@ -74,7 +75,7 @@ export default function AddSchoolEventPopup(pageTables) {
       >
         <TinyImage imageSrc="event.png" />
         <div>{event.eventName}</div>
-      </div>
+      </div>,
     );
   });
 

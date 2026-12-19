@@ -2,6 +2,7 @@ import SimpleImage from "convention/components/generalComponents/SimpleImage";
 import "convention/app/css/nav.css";
 import { useEffect, useState } from "react";
 import { goHome } from "convention/app/library";
+import { globalVariables } from "convention/app/globalVariables";
 
 export default function Topper() {
   const [loggedInUser, setLoggedInUser] = useState({});
@@ -47,7 +48,7 @@ export default function Topper() {
           width={42}
           height={42}
         />
-        <span>Mini Convención 2026</span>
+        <span>Mini Convención {globalVariables.eventYear}</span>
       </div>
     </div>
   );
