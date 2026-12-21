@@ -23,6 +23,15 @@ export default function TableEntry({
     case "admin_events":
       entryID = "entry" + data.eventID;
       break;
+    case "admin_resultados":
+      if (
+        !data.hasCorderitosParticipants &&
+        !data.hasOvejasParticipants &&
+        !data.hasOvejitasParticipants
+      )
+        return null; // Hide events without participants
+      entryID = "entry" + data.eventID;
+      break;
     case "school_students":
       entryID = "entry" + data.studentID;
       break;
@@ -95,6 +104,36 @@ function lookupTableEntryData(tableType, data, entryIconSrc, deleteDataEntry) {
           <span key={columnIndex++}>{data.category}</span>
         </div>
       );
+    case "admin_resultados":
+      let allResultsIn = true;
+
+      if (
+        data.hasCorderitosParticipants &&
+        !data.rankings.some((student) => student.ageGroup == "Corderitos")
+      ) {
+        allResultsIn = false;
+      } else if (
+        data.hasOvejitasParticipants &&
+        !data.rankings.some((student) => student.ageGroup == "Ovejitas")
+      ) {
+        allResultsIn = false;
+      } else if (
+        data.hasOvejasParticipants &&
+        !data.rankings.some((student) => student.ageGroup == "Ovejas")
+      ) {
+        allResultsIn = false;
+      }
+
+      return (
+        <div className="tableEntryData" onClick={onclickEntry}>
+          <div className="primaryTableEntryData">
+            <SimpleImage src={entryIconSrc} width={30} height={30} />
+            <span>{data.eventName}</span>
+          </div>
+          <span key={columnIndex++}>{allResultsIn ? "✅" : "❌"}</span>
+          <span key={columnIndex++}>{data.category}</span>
+        </div>
+      );
     case "school_students":
       return (
         <div className="tableEntryData" onClick={onclickEntry}>
@@ -145,6 +184,12 @@ function lookupTableEntryDropdown(tableType, data, deleteDataEntry) {
       return generateAdminSchoolEntryDropdown(tableType, data, deleteDataEntry);
     case "admin_events":
       return generateAdminEventsEntryDropdown(tableType, data, deleteDataEntry);
+    case "admin_resultados":
+      return generateAdminResultadosEntryDropdown(
+        tableType,
+        data,
+        deleteDataEntry,
+      );
     case "school_event":
     case "school_team_event":
       return <div></div>;
@@ -437,6 +482,89 @@ function generateAdminEventsEntryDropdown(tableType, data, deleteDataEntry) {
           onClick={deleteEvent}
           imageSrc="/images/delete.png"
           text="Eliminar"
+        />
+      </div>
+    </div>
+  );
+}
+
+function generateAdminResultadosEntryDropdown(
+  tableType,
+  data,
+  deleteDataEntry,
+) {
+  const printRankings = function () {
+    window.open("./imprimirResultados?event=" + data.eventID, "_blank");
+  };
+
+  const editRankings = function () {
+    // openTableButtonPopup("edit_" + tableType + "_popup");
+    // let input = document.getElementById("editEventName");
+    // input.value = data.eventName;
+    // input.dataset.eventID = data.eventID;
+    // document.getElementById("editEventCategory").value = data.category;
+    // // Event team size info
+    // document.getElementById("soloEventEdit").classList.remove("selected");
+    // document.getElementById("groupEventEdit").classList.remove("selected");
+    // document.getElementById("schoolEventEdit").classList.remove("selected");
+    // if (data.isTeamEvent) {
+    //   // Team event
+    //   document.getElementById("groupEventEdit").classList.add("selected");
+    //   document
+    //     .getElementById("editMinTeamSizeContainer")
+    //     .classList.remove("hidden");
+    //   document.getElementById("editEventMinTeamSize").value = parseInt(
+    //     data.minTeamSize,
+    //   );
+    //   document
+    //     .getElementById("editMaxTeamSizeContainer")
+    //     .classList.remove("hidden");
+    //   document.getElementById("editEventMaxTeamSize").value = parseInt(
+    //     data.maxTeamSize,
+    //   );
+    // } else if (data.isSchoolEvent) {
+    //   // School event
+    //   document.getElementById("schoolEventEdit").classList.add("selected");
+    //   document
+    //     .getElementById("editMinTeamSizeContainer")
+    //     .classList.remove("hidden");
+    //   document.getElementById("editEventMinTeamSize").value = parseInt(
+    //     data.minTeamSize,
+    //   );
+    //   document
+    //     .getElementById("editMaxTeamSizeContainer")
+    //     .classList.add("hidden");
+    // } else {
+    //   // Solo event
+    //   document
+    //     .getElementById("editMinTeamSizeContainer")
+    //     .classList.add("hidden");
+    //   document
+    //     .getElementById("editMaxTeamSizeContainer")
+    //     .classList.add("hidden");
+    //   document.getElementById("soloEventEdit").classList.add("selected");
+    // }
+  };
+
+  let eventParticipantsElements = [];
+
+  return (
+    <div className="tableEntryDropdown">
+      {eventParticipantsElements.length == 0 ? null : (
+        <div className="eventParticipants">{eventParticipantsElements}</div>
+      )}
+      <div className="tableEntryDropdownButtons">
+        {data.rankings.length == 0 ? null : (
+          <TableEntryButton
+            onClick={printRankings}
+            imageSrc="/images/print.png"
+            text="Imprimir"
+          />
+        )}
+        <TableEntryButton
+          onClick={editRankings}
+          imageSrc="/images/edit.png"
+          text="Evento"
         />
       </div>
     </div>

@@ -25,6 +25,8 @@ export default function Table({
         return ["Nombre", "Edad", "Groupo"];
       case "school_students":
         return ["Nombre", "Edad", "Eventos"];
+      case "admin_resultados":
+        return ["Evento", "Resultados?", "Categoria"];
       case "admin_events":
       default:
         return ["Evento", "Participantes", "Tamaño de Equipos", "Categoria"];
@@ -39,6 +41,7 @@ export default function Table({
       case "school_event":
       case "school_team_event":
       case "school_students":
+      case "admin_resultados":
         return "three-columns";
       case "admin_events":
       default:
@@ -264,6 +267,7 @@ function getTableEntryIcon(tableType) {
   switch (tableType) {
     case "admin_schools":
       return "/images/school.png";
+    case "admin_resultados":
     case "admin_events":
       return "/images/event.png";
     case "school_event":
@@ -297,13 +301,13 @@ function getTableTopper(
 ) {
   if (tableType == "admin_schools") {
     tableName = "Escuelas";
-  } else if (tableType == "admin_events") {
+  } else if (tableType == "admin_events" || tableType == "admin_resultados") {
     tableName = "Eventos";
   }
 
   let tableButton;
 
-  if (tableType == "school_students") {
+  if (tableType == "school_students" || tableType == "admin_resultados") {
     tableButton = null;
 
     // School students - print registration
