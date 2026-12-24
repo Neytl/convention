@@ -106,8 +106,7 @@
 }
 
 .soloEventPrintTable .tableEntry {
-  /* height: 60px; */
-  height: 52px;
+  height: 50px;
 }
 
 .soloEventPrintTable .tableEntryData {
@@ -162,7 +161,7 @@
   gap: 0.3em;
   background-color: #d5d9eb;
   padding: 0.5em 1em;
-  min-height: 38px;
+  min-height: 32px;
 }
 .teamEventParticipant:nth-child(odd) {
   background-color: #e6e6fa;

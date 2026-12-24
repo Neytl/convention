@@ -110,7 +110,7 @@ export default function TeamEventPrintTable({ tableData }) {
     team.teamMembers.forEach((teamMember) => {
       currentTeamEntries.push(
         <div key={teamMember.studentID} className="teamEventParticipant">
-          <SimpleImage src={"/images/account.png"} width={25} height={25} />
+          <SimpleImage src={"/images/account.png"} width={20} height={20} />
           <div>{teamMember.fullName}</div>
           <div className="studentAge">{"(" + teamMember.age + ")"}</div>
         </div>,

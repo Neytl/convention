@@ -7,18 +7,18 @@ export default function SoloEventPrintEntry({ studentData, schoolSpecific }) {
       {schoolSpecific ? (
         <div className="tableEntryData schoolSpecific">
           <div className="primaryTableEntryData">
-            <SimpleImage src={"/images/account.png"} width={25} height={25} />
+            <SimpleImage src={"/images/account.png"} width={20} height={20} />
             <span>{studentData.fullName}</span>
           </div>
         </div>
       ) : (
         <div className="tableEntryData">
           <div className="primaryTableEntryData">
-            <SimpleImage src={"/images/account.png"} width={25} height={25} />
+            <SimpleImage src={"/images/account.png"} width={20} height={20} />
             <span>{studentData.fullName}</span>
           </div>
           <div>
-            <SimpleImage src={"/images/school.png"} width={25} height={25} />
+            <SimpleImage src={"/images/school.png"} width={20} height={20} />
             <div className="studentEvents">{studentData.schoolName}</div>
           </div>
         </div>
