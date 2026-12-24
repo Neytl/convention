@@ -26,7 +26,7 @@ export default function Table({
       case "school_students":
         return ["Nombre", "Edad", "Eventos"];
       case "admin_resultados":
-        return ["Evento", "Resultados?", "Categoria"];
+        return ["Evento", "Resultados?"];
       case "admin_events":
       default:
         return ["Evento", "Participantes", "Tamaño de Equipos", "Categoria"];
@@ -37,11 +37,11 @@ export default function Table({
   let columns = ((tableType) => {
     switch (tableType) {
       case "admin_schools":
+      case "admin_resultados":
         return "two-columns";
       case "school_event":
       case "school_team_event":
       case "school_students":
-      case "admin_resultados":
         return "three-columns";
       case "admin_events":
       default:

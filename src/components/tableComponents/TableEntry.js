@@ -27,7 +27,8 @@ export default function TableEntry({
       if (
         !data.hasCorderitosParticipants &&
         !data.hasOvejasParticipants &&
-        !data.hasOvejitasParticipants
+        !data.hasOvejitasParticipants &&
+        !data.hasMixedAgeParticipants
       )
         return null; // Hide events without participants
       entryID = "entry" + data.eventID;
@@ -105,23 +106,32 @@ function lookupTableEntryData(tableType, data, entryIconSrc, deleteDataEntry) {
         </div>
       );
     case "admin_resultados":
+      // Are all rankings entered for this event?
       let allResultsIn = true;
-
-      if (
-        data.hasCorderitosParticipants &&
-        !data.rankings.some((student) => student.ageGroup == "Corderitos")
-      ) {
+      if (data.isSchoolEvent) {
+        // School Event
+        if (data.rankings.length == 0) allResultsIn = false;
+      } else if (data.isTeamEvent) {
+        // Team Event
         allResultsIn = false;
-      } else if (
-        data.hasOvejitasParticipants &&
-        !data.rankings.some((student) => student.ageGroup == "Ovejitas")
-      ) {
-        allResultsIn = false;
-      } else if (
-        data.hasOvejasParticipants &&
-        !data.rankings.some((student) => student.ageGroup == "Ovejas")
-      ) {
-        allResultsIn = false;
+      } else {
+        // Solo Event
+        if (
+          data.hasCorderitosParticipants &&
+          !data.rankings.some((student) => student.ageGroup == "Corderitos")
+        ) {
+          allResultsIn = false;
+        } else if (
+          data.hasOvejitasParticipants &&
+          !data.rankings.some((student) => student.ageGroup == "Ovejitas")
+        ) {
+          allResultsIn = false;
+        } else if (
+          data.hasOvejasParticipants &&
+          !data.rankings.some((student) => student.ageGroup == "Ovejas")
+        ) {
+          allResultsIn = false;
+        }
       }
 
       return (
@@ -131,7 +141,6 @@ function lookupTableEntryData(tableType, data, entryIconSrc, deleteDataEntry) {
             <span>{data.eventName}</span>
           </div>
           <span key={columnIndex++}>{allResultsIn ? "✅" : "❌"}</span>
-          <span key={columnIndex++}>{data.category}</span>
         </div>
       );
     case "school_students":
@@ -497,53 +506,8 @@ function generateAdminResultadosEntryDropdown(
     window.open("./imprimirResultados?event=" + data.eventID, "_blank");
   };
 
-  const editRankings = function () {
-    // openTableButtonPopup("edit_" + tableType + "_popup");
-    // let input = document.getElementById("editEventName");
-    // input.value = data.eventName;
-    // input.dataset.eventID = data.eventID;
-    // document.getElementById("editEventCategory").value = data.category;
-    // // Event team size info
-    // document.getElementById("soloEventEdit").classList.remove("selected");
-    // document.getElementById("groupEventEdit").classList.remove("selected");
-    // document.getElementById("schoolEventEdit").classList.remove("selected");
-    // if (data.isTeamEvent) {
-    //   // Team event
-    //   document.getElementById("groupEventEdit").classList.add("selected");
-    //   document
-    //     .getElementById("editMinTeamSizeContainer")
-    //     .classList.remove("hidden");
-    //   document.getElementById("editEventMinTeamSize").value = parseInt(
-    //     data.minTeamSize,
-    //   );
-    //   document
-    //     .getElementById("editMaxTeamSizeContainer")
-    //     .classList.remove("hidden");
-    //   document.getElementById("editEventMaxTeamSize").value = parseInt(
-    //     data.maxTeamSize,
-    //   );
-    // } else if (data.isSchoolEvent) {
-    //   // School event
-    //   document.getElementById("schoolEventEdit").classList.add("selected");
-    //   document
-    //     .getElementById("editMinTeamSizeContainer")
-    //     .classList.remove("hidden");
-    //   document.getElementById("editEventMinTeamSize").value = parseInt(
-    //     data.minTeamSize,
-    //   );
-    //   document
-    //     .getElementById("editMaxTeamSizeContainer")
-    //     .classList.add("hidden");
-    // } else {
-    //   // Solo event
-    //   document
-    //     .getElementById("editMinTeamSizeContainer")
-    //     .classList.add("hidden");
-    //   document
-    //     .getElementById("editMaxTeamSizeContainer")
-    //     .classList.add("hidden");
-    //   document.getElementById("soloEventEdit").classList.add("selected");
-    // }
+  const editRankings = function (ageGroup) {
+    openTableButtonPopup("edit_admin_resultados_popup", ageGroup, data);
   };
 
   let eventParticipantsElements = [];
@@ -553,7 +517,69 @@ function generateAdminResultadosEntryDropdown(
       {eventParticipantsElements.length == 0 ? null : (
         <div className="eventParticipants">{eventParticipantsElements}</div>
       )}
-      <div className="tableEntryDropdownButtons">
+      <div className="tableEntryDropdownButtons verticalButtons">
+        {!data.hasCorderitosParticipants ? null : (
+          <div className="eventResultsContainer">
+            <TableEntryButton
+              onClick={() => {
+                editRankings("Corderitos");
+              }}
+              imageSrc="/images/edit.png"
+              text="Corderitos"
+            />
+            <div>
+              {data.rankings.some((student) => student.ageGroup == "Corderitos")
+                ? "✅"
+                : "❌"}
+            </div>
+          </div>
+        )}
+        {!data.hasOvejitasParticipants ? null : (
+          <div className="eventResultsContainer">
+            <TableEntryButton
+              onClick={() => {
+                editRankings("Ovejitas");
+              }}
+              imageSrc="/images/edit.png"
+              text="Ovejitas"
+            />
+            <div>
+              {data.rankings.some((student) => student.ageGroup == "Ovejitas")
+                ? "✅"
+                : "❌"}
+            </div>
+          </div>
+        )}
+        {!data.hasOvejasParticipants ? null : (
+          <div className="eventResultsContainer">
+            <TableEntryButton
+              onClick={() => {
+                editRankings("Ovejas");
+              }}
+              imageSrc="/images/edit.png"
+              text="Ovejas"
+            />
+            <div>
+              {data.rankings.some((student) => student.ageGroup == "Ovejas")
+                ? "✅"
+                : "❌"}
+            </div>
+          </div>
+        )}
+        {!data.hasMixedAgeParticipants ? null : (
+          <div className="eventResultsContainer">
+            <TableEntryButton
+              onClick={() => {
+                editRankings("Edades Mixtas");
+              }}
+              imageSrc="/images/edit.png"
+              text="Edades Mixtas"
+            />
+            <div>
+              {data.isSchoolEvent && data.rankings.length > 0 ? "✅" : "❌"}
+            </div>
+          </div>
+        )}
         {data.rankings.length == 0 ? null : (
           <TableEntryButton
             onClick={printRankings}
@@ -561,11 +587,6 @@ function generateAdminResultadosEntryDropdown(
             text="Imprimir"
           />
         )}
-        <TableEntryButton
-          onClick={editRankings}
-          imageSrc="/images/edit.png"
-          text="Evento"
-        />
       </div>
     </div>
   );

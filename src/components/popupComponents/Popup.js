@@ -5,6 +5,8 @@ import EditSchoolPopup from "./EditSchoolPopup";
 import AddEventPopup from "./AddEventPopup";
 import { clearEventPopup } from "./AddEventPopup";
 import EditAdminEventPopup from "./EditAdminEventPopup";
+import EditAdminResultadosPopup from "./EditAdminResultadosPopup";
+import { setUpResultadosPopup } from "./EditAdminResultadosPopup";
 import AddStudentPopup from "./AddStudentPopup";
 import { clearStudentPopup } from "./AddStudentPopup";
 import EditStudentPopup from "./EditStudentPopup";
@@ -38,6 +40,13 @@ export default function Popup({ events, pathname }) {
     popups.push(
       <EditAdminEventPopup
         key={"EditAdminEventPopup"}
+        updateDataEntry={events.updateDataEntry}
+      />,
+    );
+  } else if (pathname == "/adminResultados") {
+    popups.push(
+      <EditAdminResultadosPopup
+        key={"EditAdminResultadosPopup"}
         updateDataEntry={events.updateDataEntry}
       />,
     );
@@ -190,6 +199,12 @@ export const openTableButtonPopup = (
       document.getElementById("popupTitle").innerHTML = "Editar Evento";
       document.getElementById("popupHeaderIcon").srcset =
         nextConfig.basePath + "/images/event.png";
+      break;
+    case "edit_admin_resultados_popup":
+      document.getElementById("popupTitle").innerHTML = "Editar Resultados";
+      document.getElementById("popupHeaderIcon").srcset =
+        nextConfig.basePath + "/images/rankings.png";
+      setUpResultadosPopup(structuredClone(tableData), tableName);
       break;
     case "school_students_popup":
       document.getElementById("popupTitle").innerHTML = "Registrar Alumno";
