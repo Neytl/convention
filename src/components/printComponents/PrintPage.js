@@ -104,14 +104,14 @@ export default function PrintPage() {
           });
       }
     } else if (pathName == "/imprimirEvento") {
-      let queryStringSchoolID = new URLSearchParams(window.location.search).get(
+      let queryStringEventID = new URLSearchParams(window.location.search).get(
         "event",
       );
 
       fetch(
         globalVariables.apiURL +
           "/MiniConvention/eventTable/" +
-          queryStringSchoolID,
+          queryStringEventID,
         getLoggedInUserHeaders(),
       )
         .then((response) => response.json())
@@ -121,6 +121,26 @@ export default function PrintPage() {
           let pageData = {
             pathName: pathName,
             table: data,
+          };
+
+          setPageData(pageData);
+        });
+    } else if (pathName == "/imprimirResultados") {
+      let queryStringEventID = new URLSearchParams(window.location.search).get(
+        "event",
+      );
+
+      let url = globalVariables.apiURL + "/MiniConvention/rankingsTables/";
+      if (!!queryStringEventID) url += queryStringEventID;
+
+      fetch(url, getLoggedInUserHeaders())
+        .then((response) => response.json())
+        .then((data) => {
+          if (notAuthorized(data)) return;
+
+          let pageData = {
+            pathName: pathName,
+            tables: data,
           };
 
           setPageData(pageData);

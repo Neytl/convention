@@ -580,13 +580,16 @@ function generateAdminResultadosEntryDropdown(
             </div>
           </div>
         )}
-        {data.rankings.length == 0 ? null : (
+        <div
+          id={data.eventID + "PrintButton"}
+          className={data.rankings.length == 0 ? "hidden" : ""}
+        >
           <TableEntryButton
             onClick={printRankings}
             imageSrc="/images/print.png"
             text="Imprimir"
           />
-        )}
+        </div>
       </div>
     </div>
   );

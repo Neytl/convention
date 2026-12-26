@@ -24,14 +24,130 @@ export default function EditAdminResultadosPopup({ updateDataEntry }) {
   }
 
   // Submit popup
-  const updateEvent = () => {
+  const updateRankings = () => {
     // // Build the new event data payload
-    // let payload = {
-    //   eventName: document.getElementById("editEventName").value,
-    // };
-    // payload.isTeamEvent = false;
-    // // Make the request
-    // updateDataEntry("event", "eventID", payload);
+    let payload = {
+      eventID: popupData.eventID,
+      ageGroup: popupData.ageGroup,
+      rankings: [],
+    };
+
+    const inputNames = ["", "first", "second", "third"];
+    const addedValues = [];
+    for (let i = 1; i <= 3; i++) {
+      let value = document.getElementById(inputNames[i] + "PlaceInput").value;
+      if (value == "— Sin Asignar —") continue;
+      if (addedValues.includes(value)) {
+        if (popupData.isTeamEvent || popupData.isSchoolEvent)
+          alert("No se puede poner el mismo equipo en dos lugares.");
+        else alert("No se puede poner el mismo alumno en dos lugares.");
+        return;
+      }
+
+      addedValues.push(value);
+      if (value.includes("@")) {
+        // Team event
+        payload.rankings.push({
+          schoolID: value.split("@")[0],
+          team: value.split("@")[1],
+          studentID: "",
+          rank: i + "",
+          eventID: "",
+        });
+      } else if (popupData.isSchoolEvent) {
+        payload.rankings.push({
+          schoolID: value,
+          studentID: "",
+          rank: i + "",
+          eventID: "",
+        });
+      } else {
+        // Solo event
+        payload.rankings.push({
+          studentID: value,
+          rank: i + "",
+          eventID: "",
+        });
+      }
+    }
+
+    // Make the request
+    updateDataEntry(
+      "rankings",
+      null,
+      payload,
+      (responseData, setViewData, updatedData) => {
+        // Success
+        let tableData = updatedData.tables[0].tableData;
+        let primaryKeyValue = responseData.eventID;
+
+        for (let i = 0; i < tableData.length; i++) {
+          if (primaryKeyValue == tableData[i].eventID) {
+            // Found the event to edit
+            let eventTable = tableData[i];
+            const oldUniqueAgeGroups = new Set(
+              eventTable.rankings.map((participant) => participant.ageGroup),
+            ).size;
+
+            // Update the height if needed
+            let shrinkHeightNeeded =
+              eventTable.rankings.length > 0 &&
+              responseData.rankings.length == 0;
+
+            let growHeightNeeded =
+              eventTable.rankings.length == 0 &&
+              responseData.rankings.length > 0;
+
+            if (shrinkHeightNeeded) {
+              document
+                .getElementById(responseData.eventID + "PrintButton")
+                .classList.add("hidden");
+            }
+
+            if (growHeightNeeded) {
+              document
+                .getElementById(responseData.eventID + "PrintButton")
+                .classList.remove("hidden");
+            }
+
+            if (shrinkHeightNeeded || growHeightNeeded) {
+              let entryElement = document.getElementById(
+                "entry" + responseData.eventID,
+              );
+
+              entryElement.style.height =
+                entryElement.children[0].offsetHeight +
+                entryElement.children[1].offsetHeight +
+                "px";
+            }
+
+            // Remove previous rankings for this event
+            eventTable.rankings = eventTable.rankings.filter(
+              (participant) => participant.ageGroup != responseData.ageGroup,
+            );
+
+            // Add the new rankings
+            eventTable.rankings.push(...responseData.rankings);
+
+            // Update the stats
+            const newUniqueAgeGroups = new Set(
+              eventTable.rankings.map((participant) => participant.ageGroup),
+            ).size;
+
+            const difference = newUniqueAgeGroups - oldUniqueAgeGroups;
+            if (difference != 0) {
+              updatedData.stats[0].value =
+                parseInt(updatedData.stats[0].value) + difference;
+              updatedData.stats[1].value =
+                parseInt(updatedData.stats[1].value) - difference;
+            }
+
+            setViewData(updatedData);
+            return;
+          }
+        }
+      },
+    );
   };
 
   // Add participants
@@ -59,8 +175,10 @@ export default function EditAdminResultadosPopup({ updateDataEntry }) {
           }
           value={
             popupData.isTeamEvent
-              ? participantOrGroup.schoolID + "@" + match.team
-              : participantOrGroup.studentID
+              ? participantOrGroup.schoolID + "@" + participantOrGroup.team
+              : popupData.isSchoolEvent
+                ? participantOrGroup.schoolID
+                : participantOrGroup.studentID
           }
         >
           {participantOrGroup.fullName}
@@ -80,6 +198,8 @@ export default function EditAdminResultadosPopup({ updateDataEntry }) {
     } else {
       if (popupData.isTeamEvent) {
         rankings.push(match.schoolID + "@" + match.team);
+      } else if (popupData.isSchoolEvent) {
+        rankings.push(match.schoolID);
       } else {
         rankings.push(match.studentID);
       }
@@ -145,11 +265,7 @@ export default function EditAdminResultadosPopup({ updateDataEntry }) {
       </form>
 
       <div className="popupButtonContainer">
-        <div
-          onClick={updateEvent}
-          className="submitPopupButton"
-          onKeyDown={onPopupInput}
-        >
+        <div onClick={updateRankings} className="submitPopupButton">
           Actualizar
         </div>
       </div>

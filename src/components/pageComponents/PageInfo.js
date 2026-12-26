@@ -44,8 +44,8 @@ function getPageInfo(pathname, pageData) {
       return "En esta página, puede imprimir la lista de eventos y participantes. También puede registrar un evento para que aparece en la lista de eventos de cada escuela. Para registrar un alumno a un evento, debe ir a la página de escuela de ese alumno. Todas las páginas de las escuelas se encuentran en la navegación 'Escuelas'.";
     // return "On this page, you can print out events and their participants. You can also create an event for students to register to. To register a student to an event, you must go to that student's school page. All school pages are linked in the 'Schools' page.";
     case "/adminResultados":
-      return "En esta página, puede editar e imprimir los resultados de los eventos. Para editar los resultados de un evento, haga clic en un evento y seleccione el botón de 'Editar'";
-    // return "On this page, you can edit and print out events rankings. To edit rankings for an event, click on the event and hit edit.";
+      return "En esta página, puede editar e imprimir los resultados de los eventos. Para editar los resultados de un evento, haga clic en un evento y seleccione el botón para el grupo que quiere editar.";
+    // return "On this page, you can edit and print out events rankings. To edit rankings for an event, click on the event then click on the button for the group you would like to edit.";
     case "/schoolStudents":
       if (!pageData || pageData.numStudents == 0) {
         return "En esta página, puede registrar los alumnos de su escuela. Haga clic en el botón 'Registrar Alumno' para empezar.";

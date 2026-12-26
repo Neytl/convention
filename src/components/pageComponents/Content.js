@@ -317,7 +317,7 @@ export default function Content({
       });
   };
 
-  const updateDataEntry = (endpoint, primaryKey, payload) => {
+  const updateDataEntry = (endpoint, primaryKey, payload, onSuccess) => {
     // Make the request
     console.log("Fetch update " + endpoint, payload);
 
@@ -341,6 +341,12 @@ export default function Content({
         if (!data) return;
         if (notAuthorized(data)) return;
         console.log(" = Response: ", data);
+
+        // Special method on success
+        if (!!onSuccess) {
+          onSuccess(data, setViewData, structuredClone(viewData));
+          return;
+        }
 
         // Update the element - update the view data
         let updatedData = structuredClone(viewData);
