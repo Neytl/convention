@@ -13,6 +13,21 @@ export default function SoloEventPrintEntry({ studentData, schoolSpecific }) {
         </div>
       ) : (
         <div className="tableEntryData">
+          {!studentData.rank ? null : (
+            <div className="primaryTableEntryData">
+              <div
+                className={
+                  (studentData.rank == 1
+                    ? "first"
+                    : studentData.rank == 2
+                      ? "second"
+                      : "third") + "Place"
+                }
+              >
+                {studentData.rank}
+              </div>
+            </div>
+          )}
           <div className="primaryTableEntryData">
             <SimpleImage src={"/images/account.png"} width={20} height={20} />
             <span>{studentData.fullName}</span>

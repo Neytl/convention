@@ -182,7 +182,13 @@
   justify-content: center;
   align-items: center;
   font-weight: bold;
-  /* color: white; */
+  outline: solid #222 2px;
+}
+
+.eventTeamHeader .firstPlace,
+.eventTeamHeader .secondPlace,
+.eventTeamHeader .thirdPlace {
+  margin-bottom: 1em;
 }
 
 .firstPlace {

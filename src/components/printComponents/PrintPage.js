@@ -226,6 +226,47 @@ export default function PrintPage() {
         <PrintButton />
       </div>
     );
+  } else if (pageData.pathName == "/imprimirResultados") {
+    let tables = [];
+    let sectionTables = [];
+    let currentCategory = "";
+
+    const buildSectionColumns = (sectionTables) => {
+      if (sectionTables.length == 0) return;
+
+      let columnOne = [];
+
+      sectionTables.forEach((sectionTable) => {
+        columnOne.push(sectionTable);
+      });
+
+      return (
+        <div key={currentCategory + "headerer"} className="printEventsColumns">
+          <div>{columnOne}</div>
+        </div>
+      );
+    };
+
+    pageData.tables.forEach((tableData) => {
+      if (tableData.tableData.length == 0) return;
+
+      sectionTables.push(
+        <EventPrintTable
+          tableData={tableData}
+          key={tableData.tableEventID}
+          schoolSpecific={false}
+        />,
+      );
+    });
+
+    tables.push(buildSectionColumns(sectionTables, currentCategory));
+
+    return (
+      <div id="pageContainer" className="eventsPrintPage">
+        {tables}
+        <PrintButton />
+      </div>
+    );
   }
 
   return <div>Cargando...</div>;

@@ -155,6 +155,11 @@
   font-weight: bold;
 }
 
+.eventTeamParticipants {
+  display: flex;
+  flex-direction: column;
+}
+
 .teamEventParticipant {
   display: flex;
   align-items: center;
@@ -162,6 +167,7 @@
   background-color: #d5d9eb;
   padding: 0.5em 1em;
   min-height: 32px;
+  flex-grow: 1;
 }
 .teamEventParticipant:nth-child(odd) {
   background-color: #e6e6fa;
@@ -192,6 +198,11 @@
 .eventsPrintPage .soloEventPrintTable .tableHeader,
 .eventsPrintPage .soloEventPrintTable .tableEntryData {
   grid-template-columns: 3fr 2fr;
+}
+
+.eventsPrintPage .soloEventPrintTable.includeRankings .tableHeader,
+.eventsPrintPage .soloEventPrintTable.includeRankings .tableEntryData {
+  grid-template-columns: 5em 3fr 2fr;
 }
 
 .eventsPrintPage .soloEventPrintTable .tableEntryData.schoolSpecific {

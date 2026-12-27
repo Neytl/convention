@@ -3,14 +3,15 @@ import SimpleImage from "convention/components/generalComponents/SimpleImage";
 import IconSpan from "../generalComponents/IconSpan";
 
 export default function TeamEventPrintTable({ tableData }) {
+  let includeRankings =
+    tableData.tableData.length > 0 && !!tableData.tableData[0].rank;
+
   // Assign a team ID to each team
   let participants = structuredClone(tableData).tableData;
   participants.forEach((studentData) => {
-    studentData.teamID = studentData.schoolName + studentData.teamNumber;
+    studentData.teamID =
+      studentData.ageGroup + studentData.schoolName + studentData.teamNumber;
   });
-
-  // Sort teams by Team ID
-  participants.sort((a, b) => a.teamID.localeCompare(b.teamID));
 
   // Build team data
   let teamData = [];
@@ -42,53 +43,12 @@ export default function TeamEventPrintTable({ tableData }) {
     team.schoolName = team.teamMembers[0].schoolName;
     team.teamNumber = team.teamMembers[0].teamNumber;
     team.ageGroup = team.teamMembers[0].ageGroup;
-    team.isMixedAgeGroup = team.teamMembers.some(
-      (teamMember) => teamMember.ageGroup != team.ageGroup,
-    );
-
-    if (team.isMixedAgeGroup) {
-      team.sortPriority = 100;
-      team.ageGroup = "Edades Mixtas";
-    } else {
-      team.sortPriority = team.teamMembers[0].age;
-    }
-  });
-
-  // Sort teams by age group
-  teamData.sort((a, b) => a.sortPriority - b.sortPriority);
-
-  // Update the team numbers
-  let teamNumbers = {};
-  let currentTeamNumber = 0;
-  let currentAgeGroup = "";
-
-  teamData.forEach((team) => {
-    // Team numbers unique to each age group
-    if (team.ageGroup != currentAgeGroup) {
-      currentAgeGroup = team.ageGroup;
-      currentTeamNumber = 1;
-    }
-
-    team.teamNumber = currentTeamNumber;
-    currentTeamNumber++;
-
-    // // Team numbers unique to each school
-    // let storedTeamNumber = teamNumbers[team.schoolName];
-    // if (!storedTeamNumber) {
-    //   // Team not found - add school
-    //   teamNumbers[team.schoolName] = 1;
-    //   team.teamNumber = 1;
-    // } else {
-    //   // Team found - update the number
-    //   storedTeamNumber++;
-    //   teamNumbers[team.schoolName] = storedTeamNumber;
-    //   team.teamNumber = storedTeamNumber;
-    // }
+    team.rank = team.teamMembers[0].rank;
   });
 
   // Build the table entries
   let tableEntries = [];
-  currentAgeGroup = "";
+  let currentAgeGroup = "";
 
   teamData.forEach((team) => {
     let currentTeamEntries = [];
@@ -123,8 +83,9 @@ export default function TeamEventPrintTable({ tableData }) {
         team.schoolName,
         team.teamNumber,
         currentTeamEntries,
-        team.isMixedAgeGroup,
+        team.ageGroup,
         team.teamID,
+        team.rank,
       ),
     );
   });
@@ -151,9 +112,12 @@ function buildTeamElement(
   currentSchool,
   currentTeamNumber,
   currentTeamEntries,
-  isMixedAgeGroup,
+  ageGroup,
   teamID,
+  rank,
 ) {
+  let isMixedAgeGroup = ageGroup == "Edades Mixtas";
+
   return (
     <div
       key={teamID}
@@ -162,6 +126,17 @@ function buildTeamElement(
       }
     >
       <div className="eventTeamHeader">
+        {!rank ? null : (
+          <div className="primaryTableEntryData">
+            <div
+              className={
+                (rank == 1 ? "first" : rank == 2 ? "second" : "third") + "Place"
+              }
+            >
+              {rank}
+            </div>
+          </div>
+        )}
         <IconSpan imageSrc={"/images/school.png"} text={currentSchool} />
         <div>{"-"}</div>
         <div>{"Equipo " + currentTeamNumber}</div>
