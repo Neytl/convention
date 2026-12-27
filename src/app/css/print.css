@@ -202,7 +202,7 @@
 
 .eventsPrintPage .soloEventPrintTable.includeRankings .tableHeader,
 .eventsPrintPage .soloEventPrintTable.includeRankings .tableEntryData {
-  grid-template-columns: 5em 3fr 2fr;
+  grid-template-columns: 2em 3fr 2fr;
 }
 
 .eventsPrintPage .soloEventPrintTable .tableEntryData.schoolSpecific {

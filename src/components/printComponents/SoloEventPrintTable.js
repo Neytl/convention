@@ -44,7 +44,7 @@ export default function SoloEventPrintTable({ tableData, schoolSpecific }) {
         }
       >
         <div className="tableHeader">
-          {includeRankings ? <span>Posición</span> : null}
+          {includeRankings ? <span></span> : null}
           <span>Nombre</span>
           {schoolSpecific ? null : <span>Escuela</span>}
         </div>
